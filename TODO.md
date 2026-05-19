@@ -1,0 +1,2 @@
+- [x] Tambahkan st.expander untuk melihat isi tabel presensi dengan filter tanggal
+- [ ] Test aplikasi: Jalankan streamlit, coba expander, filter tanggal, tampilkan data

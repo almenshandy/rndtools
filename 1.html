@@ -1,0 +1,162 @@
+<table id="example1" class="table table-bordered table-striped table-sm">
+   
+  <thead>
+       
+    <tr>
+           
+      <th>No.</th>
+           
+      <th>ID Inventaris</th>
+           
+      <th>Lokasi</th>
+           
+      <th>Kategori</th>
+           
+      <th>Nama Barang</th>
+           
+      <th>Satuan</th>
+           
+      <th>Merek</th>
+           
+      <th>Tahun Perolehan</th>
+           
+      <th>Tanggal Pembelian</th>
+           
+      <th>Stok</th>
+           
+      <th>Harga</th>
+           
+      <th>Tipe Barang</th>
+           
+      <th>Foto</th>
+           
+      <th>Aksi</th>
+         
+    </tr>
+     
+  </thead>
+   
+  <tbody>
+       
+    <?php
+    $no = 1;
+    foreach ($invent as $row): ?>
+         
+    <tr>
+             
+      <td>
+        <?= $no++; ?>
+      </td>
+             
+      <td>
+        <?= $row['id_inventaris']; ?>
+      </td>
+             
+      <td>
+        <?= $row['nama_lokasi']; ?>
+      </td>
+             
+      <td>
+        <?= $row['nama_kategori']; ?>
+      </td>
+             
+      <td>
+        <?= $row['nama_barang']; ?>
+      </td>
+             
+      <td>
+        <?= $row['satuan_brg']; ?>
+      </td>
+             
+      <td>
+        <?= $row['merek']; ?>
+      </td>
+             
+      <td>
+        <?= $row['tahun_perolehan']; ?>
+      </td>
+             
+      <td>
+        <?= date('d-m-Y', strtotime($row['tgl_pembelian'])); ?>
+      </td>
+             
+      <td>
+        <?= $row['stok']; ?>
+      </td>
+             
+      <td>
+        <?= number_format($row['harga_barang'], 0, ',', '.'); ?>
+      </td>
+             
+      <td>
+        <?= $row['tipebarang']; ?>
+      </td>
+             
+      <td>
+                 
+        <?php if (!empty($row['picture'])) { ?>
+                   
+        <a
+          href="javascript:void(0);"
+          data-toggle="modal"
+          data-target="#modal-ubah<?= $row['id_inventaris']; ?>"
+        >
+                       
+          <img
+            src="<?= base_url(); ?>src/img/barang/<?= $row['picture']; ?>"
+            style="height: 50px"
+            class="img-rounded"
+          />
+                     
+        </a>
+                 
+        <?php } ?>
+               
+      </td>
+             
+      <td>
+                 
+        <div class="btn-group" role="group">
+                     
+          <button
+            id="btnGroupDrop1"
+            type="button"
+            class="btn btn-secondary dropdown-toggle btn-sm"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+                          <i class="fas fa-cog"></i>            
+          </button>
+                     
+          <div class="dropdown-menu" aria-labelledby="btnGroupDrop1">
+                         
+            <a
+              class="dropdown-item"
+              href="<?= base_url('invent/detail/' . $row['id_inventaris']) ?>"
+              >Detail</a
+            >
+                         
+            <a
+              class="dropdown-item"
+              href="<?= base_url('invent/edit/' . $row['id_inventaris']) ?>"
+              >Edit</a
+            >
+                         
+            <a
+              class="dropdown-item tombol-hapus"
+              href="<?= base_url('invent/hapus/' . $row['id_inventaris']) ?>"
+              >Hapus</a
+            >
+                       
+          </div>
+        </div>
+               
+      </td>
+           
+    </tr>
+       
+    <?php endforeach ?>
+     
+  </tbody>
+</table>
